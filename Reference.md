@@ -304,6 +304,20 @@ to a colour by name (`colorName`).
 Scene animations drive node properties (position, scale, texture, visibility) with key curves. In the SNES and Shonen
 engines a track may call a script property setter; the NES engine has no such track.
 
+### 8.4 Image loading (PNG)
+
+The engine decodes every PNG with the simplified API of libpng (`png_image_begin_read_from_memory` and
+`png_image_finish_read`; SNES `FUN_0010f038`, the NES and Shonen builds make the same calls). It always asks for the
+format `PNG_FORMAT_RGBA` (8 bits per channel, not linear) and allocates `width × height × 4` bytes. If the read fails it
+returns the error `0x8064000a`.
+
+libpng's simplified API converts what the file holds into that format: palette, grayscale and `tRNS` images are expanded
+to RGBA, 16-bit samples are scaled to 8, and interlaced images are handled. So the engine imposes no restriction on the
+PNG type (libpng 1.6.27, from Nintendo's open-source release).
+
+Not verified: the effect of a `gAMA` or `iCCP` chunk on the colours (the default input gamma is sRGB when no chunk is
+present), and any limit on texture size.
+
 ## 9. Family differences at a glance
 
 | Area | NES / HVC | SNES / SHVC | Shonen |
