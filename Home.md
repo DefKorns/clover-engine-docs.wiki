@@ -52,6 +52,10 @@ the bundled libraries.
 
 No firmware, no binaries, no decompiled code or pseudocode, and no extracted game or UI assets. The engine and the
 firmware belong to Nintendo. The notes describe formats, interfaces and behaviour, and cite function addresses of the
-analysed builds as evidence. No license is set.
+analysed builds as evidence.
+
+## License
+
+The notes and the data are licensed under [Creative Commons Attribution 4.0 International](https://github.com/DefKorns/clover-engine-docs/blob/main/LICENSE) (CC BY 4.0). The license covers only what is written here; it gives no rights over Nintendo's firmware or software.
 
 Machine-readable API data: [`docs/lua-api.json`](https://github.com/DefKorns/clover-engine-docs/blob/main/docs/lua-api.json).
